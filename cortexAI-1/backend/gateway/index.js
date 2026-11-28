@@ -4,6 +4,8 @@ import connectDB from "../services/auth/config/connectDB.js";
 import proxy from "express-http-proxy";
 import cors from 'cors'
 import cookieParser from "cookie-parser";
+import protect from "./middleware/authMiddleware.js";
+import { getCurrentUser } from "./controllers/userController.js";
 
 const port = process.env.PORT || 8000
 
@@ -16,6 +18,7 @@ app.use(cors({
 }))
 
 app.use("/auth", proxy(process.env.AUTH_SERVICE))
+app.get("/me", protect, getCurrentUser)
 
 
 app.get("/", (req, res)=>{
