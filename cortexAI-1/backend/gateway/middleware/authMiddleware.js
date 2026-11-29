@@ -17,8 +17,16 @@ export const protect = async(req, res, next)=>{
         next();
         
     } catch (error) {
-        res.status(500).json({message:`Security protect error ${error.message}`})
-    }
+        console.error("Protect Middleware Error:", error)
+
+        if (res.headersSent) {
+            return next(error)
+        }
+
+        return res.status(500).json({
+            message: `Security protect error ${error.message}`
+        })
+     }
 }
 
 export default protect;

@@ -18,6 +18,7 @@ app.use(cors({
 }))
 
 app.use("/api/auth", proxy(process.env.AUTH_SERVICE))
+app.use("/api/chat", protect,proxy(process.env.CHAT_SERVICE))
 app.get("/api/me", protect, getCurrentUser)
 
 
