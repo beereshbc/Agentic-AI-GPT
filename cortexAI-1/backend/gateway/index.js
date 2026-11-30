@@ -6,6 +6,7 @@ import cors from 'cors'
 import cookieParser from "cookie-parser";
 import protect from "./middleware/authMiddleware.js";
 import { getCurrentUser } from "./controllers/userController.js";
+import { proxyWithHeader } from "./utils/proxyWithHeader.js";
 
 const port = process.env.PORT || 8000
 
@@ -18,7 +19,8 @@ app.use(cors({
 }))
 
 app.use("/api/auth", proxy(process.env.AUTH_SERVICE))
-app.use("/api/chat", protect,proxy(process.env.CHAT_SERVICE))
+app.use("/api/chat", protect,proxyWithHeader(process.env.CHAT_SERVICE))
+app.use("/api/agent", protect,proxy(process.env.AGENT_SERVICE))
 app.get("/api/me", protect, getCurrentUser)
 
 
